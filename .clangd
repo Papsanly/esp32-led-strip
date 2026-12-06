@@ -6,6 +6,8 @@ CompileFlags:
     - -fstrict-volatile-bitfields
     - -fno-tree-switch-conversion
     - -fno-jump-tables
+    - -fzero-init-padding-bits=all
+    - -fno-malloc-dce
     - -Wno-frame-address
     - -Wno-old-style-declaration
     - -Werror=all

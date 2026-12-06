@@ -1,3 +1,2 @@
-idf_component_register(SRCS "led_strip_main.c" "led_strip_encoder.c"
-                       PRIV_REQUIRES esp_driver_rmt
+idf_component_register(SRCS "led_strip_main.c"
                        INCLUDE_DIRS ".")

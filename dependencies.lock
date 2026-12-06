@@ -14,7 +14,7 @@ dependencies:
       type: service
     version: 4.1.6
   espressif/cmake_utilities:
-    component_hash: 05165f30922b422b4b90c08845e6d449329b97370fbd06309803d8cb539d79e3
+    component_hash: afc935d5a93cda71ce3223b817de128d07484439d585e6fe613bde820e17f36a
     dependencies:
     - name: idf
       require: private
@@ -22,14 +22,25 @@ dependencies:
     source:
       registry_url: https://components.espressif.com
       type: service
-    version: 1.1.1
+    version: 1.4.1
+  espressif/led_strip:
+    component_hash: 027f68f2b57b0dca1d68dff6cc1139d9093825aa808c2bc3ca42bb2ce530fce9
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.2'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 3.1.1
   idf:
     source:
       type: idf
-    version: 5.5.2
+    version: 6.1.1
 direct_dependencies:
 - espressif/button
+- espressif/led_strip
 - idf
-manifest_hash: 1f9290be9e075f0f44299d8444a080b8b990b12f5ed254addb176ee28f97ebbc
+manifest_hash: f4e2a3a096dac0ff58d2a9c91e037d776703d13fe015b760d1304f53102a8866
 target: esp32
-version: 2.0.0
+version: 3.0.0
