@@ -9,6 +9,8 @@
 #define LED_GPIO 13
 #define LED_COUNT 35
 #define LED_BRIGHTNESS 0x02
+#define BUTTON_A_GPIO 0
+#define BUTTON_B_GPIO 4
 
 static const char *TAG = "main";
 
@@ -54,8 +56,8 @@ void app_main(void) {
     ESP_ERROR_CHECK(led_strip_new_rmt_device(&strip_config, &rmt_config, &strip));
 
     TaskHandle_t display_task = xTaskGetCurrentTaskHandle();
-    register_button(0, button_a_cb, display_task);
-    register_button(4, button_b_cb, display_task);
+    register_button(BUTTON_A_GPIO, button_a_cb, display_task);
+    register_button(BUTTON_B_GPIO, button_b_cb, display_task);
 
     uint32_t pixel = 0;
     while (1) {
