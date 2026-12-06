@@ -1,4 +1,4 @@
-# esp32 led strip example project
+# ESP32 led strip example project
 
 The ESP32 drives 35 WS2812 pixels on GPIO 13 using Espressif's `led_strip` component (RMT backend). Pixel 0 starts dim white. Press the active-low button on GPIO 0 to move back one pixel, or GPIO 4 to move forward; both directions wrap around.
 
@@ -9,16 +9,6 @@ This project uses ESP-IDF 6.1.1 installed by Espressif in `~/.espressif`. Activa
 ```bash
 source "$HOME/.espressif/tools/activate_idf_v6.1.1.sh"
 ```
-
-New terminals opened in Zed activate this environment automatically through `.zed/settings.json`.
-
-Verify the active SDK:
-
-```bash
-idf.py --version
-```
-
-The expected output is `ESP-IDF v6.1.1`.
 
 ## Build, flash, and monitor
 
