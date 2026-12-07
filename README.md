@@ -12,16 +12,10 @@ source "$HOME/.espressif/tools/activate_idf_v6.1.1.sh"
 
 ## Build, flash, and monitor
 
-```bash
-idf.py build
-idf.py flash
-idf.py monitor
-```
-
-To flash and immediately open the serial monitor, run:
+To build, flash and immediately open the serial monitor, run:
 
 ```bash
-idf.py flash monitor
+idf.py build flash monitor
 ```
 
 Exit the monitor with `Ctrl+]`.
