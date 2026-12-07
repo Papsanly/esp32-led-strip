@@ -15,8 +15,6 @@
 static const char *TAG = "main";
 
 static void move_led(TaskHandle_t main_task, int step) {
-    // Button callbacks run on the same timer task. Send the absolute position so
-    // presses still accumulate if another arrives before the main task wakes.
     static int selected_led = 0;
     selected_led = (selected_led + step + LED_COUNT) % LED_COUNT;
     xTaskNotify(main_task, selected_led, eSetValueWithOverwrite);
@@ -40,7 +38,7 @@ static void register_button(int gpio, button_cb_t callback, TaskHandle_t main_ta
     ESP_ERROR_CHECK(iot_button_register_cb(button, BUTTON_PRESS_DOWN, NULL, callback, main_task));
 }
 
-void app_main(void) {
+static led_strip_handle_t create_led_strip(void) {
     const led_strip_config_t strip_config = {
         .strip_gpio_num = LED_GPIO,
         .max_leds = LED_COUNT,
@@ -53,11 +51,14 @@ void app_main(void) {
     };
     led_strip_handle_t strip;
     ESP_ERROR_CHECK(led_strip_new_rmt_device(&strip_config, &rmt_config, &strip));
+    return strip;
+}
 
+void app_main(void) {
     TaskHandle_t main_task = xTaskGetCurrentTaskHandle();
+    led_strip_handle_t strip = create_led_strip();
     register_button(BUTTON_A_GPIO, button_a_cb, main_task);
     register_button(BUTTON_B_GPIO, button_b_cb, main_task);
-
     uint32_t pixel = 0;
     while (1) {
         ESP_ERROR_CHECK(
